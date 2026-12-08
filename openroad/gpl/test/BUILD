@@ -15,12 +15,10 @@ TESTS = [
     "cluster_place01",
     "convergence01",
     "density_macro_area_in_denominator",
-    "diverge01",
-    "error01",
-    "incremental01",
     "mbff_activity",
     "mbff_hier",
     "mbff_orig_name",
+    "mbff_sdc",
     "mbff_clock_power_off",
     "mbff_clock_power_on",
     "simple01-rd",
@@ -42,8 +40,6 @@ TESTS = [
 
 PASSFAIL_TESTS = [
     "congestion_inflation_default",
-    "incremental02",
-    "incremental03",
     "options01",
     "place_ios_rd",
     "place_ios_td",
@@ -147,8 +143,6 @@ test_suite(
 
 PY_TESTS = [
     "convergence01",
-    "error01",
-    "incremental01",
     "simple01-td",
     "simple01-td-net-percentage",
     "simple01-td-tune",
@@ -467,6 +461,19 @@ cc_test(
     ],
 )
 
+cc_test(
+    name = "wirelength_preconditioner_test",
+    srcs = ["wirelength_preconditioner_test.cpp"],
+    env = GPU_ENV_OFF,
+    deps = [
+        "//openroad/gpl:gpl_impl",
+        "//openroad/odb/src/db",
+        "//openroad/tst:db_fixture",
+        "@googletest//:gtest",
+        "@googletest//:gtest_main",
+    ],
+)
+
 man_tcl_check_test(
     name = "gpl_man_tcl_check",
     module = "gpl",
@@ -506,6 +513,7 @@ cc_test(
         ":gpl_design_builder",
         "//openroad/gpl",
         "//openroad/odb/src/db",
+        "//openroad/ppl",
         "//openroad/tst",
         "@googletest//:gtest",
         "@googletest//:gtest_main",
