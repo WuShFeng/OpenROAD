@@ -135,10 +135,17 @@ jobs:
           - \`openroad-*.whl\` — Python API wheel; \`pip install openroad-*.whl\`.
           - \`SHA256SUMS\` — checksums for the files above.
           EOF
-          gh release delete "${tag}" --yes --cleanup-tag --repo "${GITHUB_REPOSITORY}" || true
-          gh api --method DELETE "repos/${GITHUB_REPOSITORY}/git/refs/tags/${tag}" > /dev/null 2>&1 || true
+          # GITHUB_TOKEN cannot create a tag at a commit whose workflow files
+          # differ from the default branch, so the ispd27 tag is pushed out of
+          # band; it must already point at the built commit.
+          tag_sha=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${tag}" --jq .sha 2>/dev/null || true)
+          if [ "${tag_sha}" != "${OPENROAD_SHA}" ]; then
+            echo "::error::Tag ${tag} points at '${tag_sha}', not ${OPENROAD_SHA}; move it with: git push --force origin ${OPENROAD_SHA}:refs/tags/${tag}" >&2
+            exit 1
+          fi
+          gh release delete "${tag}" --yes --repo "${GITHUB_REPOSITORY}" || true
           gh release create "${tag}" dist/* \
             --repo "${GITHUB_REPOSITORY}" \
-            --target "${OPENROAD_SHA}" \
+            --verify-tag \
             --title "${title}" \
             --notes-file release-notes.md
