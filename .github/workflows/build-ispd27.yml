@@ -48,9 +48,7 @@ jobs:
             ${{ runner.os }}-repository-cache-
       - name: Install build dependencies
         run: |
-          # -bazel is required by commits whose DependencyInstaller does not
-          # install bazelisk as part of -all; newer commits accept it as a no-op.
-          sudo ./etc/DependencyInstaller.sh -all -bazel
+          sudo ./etc/DependencyInstaller.sh -base
           sudo apt-get install -y --no-install-recommends python3-venv
       - name: Set install prefix
         run: echo "INSTALL_PREFIX=${RUNNER_TEMP}/openroad" >> "${GITHUB_ENV}"

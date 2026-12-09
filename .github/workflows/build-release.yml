@@ -42,7 +42,7 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-repository-cache-
       - name: Install build dependencies
-        run: sudo ./etc/DependencyInstaller.sh -all
+        run: sudo ./etc/DependencyInstaller.sh -base
       - name: Set install prefix
         run: echo "INSTALL_PREFIX=${RUNNER_TEMP}/openroad" >> "${GITHUB_ENV}"
       - name: Limit the Bazel disk cache
